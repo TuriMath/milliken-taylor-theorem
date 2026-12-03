@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+cf3667ddd62cad904a174e699a209a834f441426720e5e373c9e4b5bc1a438ad  Theorems/MillikenTaylor/A.lean
+b30d3c44fcfaeed99b9c0a92dbe2faee122f8b5fe428d4f1ec954ccf96d71944  Theorems/MillikenTaylor/B.lean
+0176b4b78ae6e017271b7344d22a03dadd50a8326aff76945754548ce1260baa  Theorems/MillikenTaylor/Equiv.lean
