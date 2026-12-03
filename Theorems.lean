@@ -2,3 +2,4 @@
 import Theorems.MillikenTaylor.A
 import Theorems.MillikenTaylor.B
 import Theorems.MillikenTaylor.Equiv
+import Theorems.MillikenTaylor.Proof

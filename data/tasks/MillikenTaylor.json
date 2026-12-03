@@ -1,0 +1,14 @@
+{
+  "slug": "MillikenTaylor",
+  "issue": "TuriMath/milliken-taylor-theorem#1",
+  "tier": 3,
+  "source": "Milliken 1975, Taylor 1976; Hindman-Strauss, Algebra in the Stone-Cech Compactification, Sec. 18",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Hindman.exists_idempotent_ultrafilter_le_FS", "Ultrafilter.eventually_add", "Ultrafilter.eventually_not", "Filter.eventually_all_finite", "List.finite_length_le"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Ultrafilter proof: idempotent p on positive integers (Mathlib Hindman file); iterated p-largeness L (k-fold p-limit) with ultrafilter pigeonhole; sequence built inductively keeping a Valid invariant (Hindman's A-star trick) over all block chains in the prefix, finite intersection of p-large sets at each step. Sums are automatically strictly decreasing in the reversed list, giving distinctness for free. Proof goes through statement B then Equiv."
+}
