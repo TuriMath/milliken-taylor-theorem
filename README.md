@@ -1,27 +1,23 @@
-# <Theorem name>
+# Milliken–Taylor theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For every `k > 0` and every finite colouring of the `k`-element subsets of the positive integers, there are a colour `i` and a sequence `a : ℕ → ℕ` of positive integers such that for all finite nonempty index sets `α_1 < ⋯ < α_k` (every element of `α_i` below every element of `α_j` for `i < j`), the set `{∑_{t∈α_1} a_t, …, ∑_{t∈α_k} a_t}` has exactly `k` elements and has colour `i`. For `k = 1` this is Hindman's theorem.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Milliken–Taylor theorem"; K. R. Milliken, *J. Combin. Theory Ser. A* 18 (1975) 276–290; A. D. Taylor, *J. Combin. Theory Ser. A* 21 (1976) 137–146; Hindman and Strauss, *Algebra in the Stone–Čech Compactification*, §18.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/MillikenTaylor/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
+The proof is carried out on `B` and transported to `A` through `Equiv.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+An ultrafilter proof. Take an idempotent ultrafilter `p` on the positive integers (from Mathlib's Hindman file). Define iterated `p`-largeness (a `k`-fold `p`-limit) and use the ultrafilter pigeonhole principle to pick the colour `i`. Then build the sequence inductively, keeping an invariant (Hindman's `A*` trick) over all block chains in the prefix built so far; at each step a finite intersection of `p`-large sets supplies the next term. In the reversed list the sums are automatically strictly decreasing, so the `k` sums are distinct without extra work.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Hindman.exists_idempotent_ultrafilter_le_FS`, `Ultrafilter.eventually_add`, `Ultrafilter.eventually_not`, `Filter.eventually_all_finite`, `List.finite_length_le`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +25,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
